@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Career Timeline</title>
+<style>
+  :root {
+    --blue: #0ea5e9;
+    --green: #10b981;
+    --bg: #f8f9fa;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin: 0;
+    background: var(--bg);
+    padding: 48px 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1100px;
+    position: relative;
+  }
+
+  /* timeline bar */
+  .timeline-bar {
+    position: absolute;
+    top: 60px; /* horizontal line position */
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--blue) 20%, var(--blue) 80%, var(--blue) 100%);
+    z-index: 1;
+  }
+
+  .items {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+  .item {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+
+  /* dots above line */
+  .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    margin: 0 auto;
+    position: relative;
+    top: 30px; /* move dot upwards above the line */
+    background: var(--blue);
+    z-index: 3;
+  }
+
+  .dot.green {
+    background: var(--green);
+  }
+
+  /* card style */
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 22px 18px;
+    margin-top: 80px; /* ensure card is below the line */
+    max-width: 240px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .year {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+
+  .year.green {
+    color: var(--green);
+  }
+
+  .desc {
+    font-size: 15px;
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  /* responsive: vertical layout */
+  @media (max-width: 768px) {
+    .items {
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .timeline-bar {
+      width: 3px;
+      height: 100%;
+      left: 50%;
+      top: 0;
+      background: linear-gradient(180deg, var(--green) 0%, var(--blue) 100%);
+      transform: translateX(-50%);
+    }
+
+    .dot {
+      top: 0;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      margin-top: 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="timeline-bar"></div>
+
+    <div class="items">
+      <div class="item">
+        <div class="dot green"></div>
+        <div class="card">
+          <div class="year green">1982</div>
+          <p class="desc">Started as Medical Representative at Bevit Pharmaceuticals.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="dot"></div>
+        <div class="card">
+          <div class="year">1987</div>
+          <p class="desc">Promoted to Area Manager, expanded Karnataka operations.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="dot"></div>
+        <div class="card">
+          <div class="year">1994</div>
+          <p class="desc">Became Regional Manager, led 25-member team.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="dot"></div>
+        <div class="card">
+          <div class="year">1998</div>
+          <p class="desc">Assigned Maharashtra region for business expansion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
